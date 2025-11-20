@@ -1,4 +1,6 @@
-from django.shortcuts import render
+from django.shortcuts import render,redirect
+from django.contrib import messages
+from .forms import UserRegistrationForm
 
 # this function is responsible for launching the home page (index.html)
 def home(request):
@@ -10,7 +12,8 @@ def about(request):
 
 # This function is responsible for launching the  register page (register.html)
 def register(request):
-    return render(request, "register.html")
+    form = UserRegistrationForm()
+    return render(request, "register.html", {"form":form})
 
 # This is responsible for launching login page
 def login(request):
