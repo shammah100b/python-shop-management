@@ -13,6 +13,12 @@ def about(request):
 # This function is responsible for launching the  register page (register.html)
 def register(request):
     form = UserRegistrationForm()
+    if request.method == "POST":
+        form = UserRegistrationForm(request.POST)
+        if form.is_valid():
+            form.save()
+            messages.success(request, "User registered successfully!")
+            return redirect('login-url')
     return render(request, "register.html", {"form":form})
 
 # This is responsible for launching login page

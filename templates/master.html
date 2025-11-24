@@ -9,6 +9,7 @@
     <link rel="stylesheet" href="{% static 'bootstrap/css/bootstrap.css' %}">
 </head>
 <body>
+    <div class="d-flex justify-content-center gap-3 mt-2">
     <a href="{% url 'home-url' %}"><button class ="btn btn-primary">HOME</button></a>
     <a href="{% url 'about-url' %}"><button class = "btn btn-success">ABOUT</button></a>
     <a href="{% url 'gallery-url' %}"><button class ="btn btn-danger">GALLERY</button></a>
@@ -16,7 +17,21 @@
     <a href="{% url 'login-url' %}"><button class = "btn btn-warning">LOGIN</button></a>
     <a href="{% url 'all-products-url' %}"><button class = "btn btn-info">PRODUCTS</button></a>
     
+    <form method="post" action="{% url 'logout-url' %}">
+        {% csrf_token %}
+        <input class="btn btn-secondary" value="LOGOUT" type="submit">
+    </form> 
+    </div>
+    
     <hr>
+    {% if messages %}
+    {% for message in messages %}
+    <p class="text-success text-center">{{ message }}</p>
+    {% endfor %}
+
+    {% endif %}
+
+
     {% block content %}{% endblock %}
 </body>
 </html>

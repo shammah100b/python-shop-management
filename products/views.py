@@ -1,19 +1,20 @@
 from django.shortcuts import render, redirect
 from django.contrib import messages
 from .models import Product
-
+from django.contrib.auth.decorators import login_required
 from .mpesa.core import MpesaClient
 
 client = MpesaClient()
 stk_push_callback_url = "https://api.darajambili.com/express-payment" 
 b2c_callback_url = "https://api.darajambili.com/b2c/result" 
 
+@login_required
 # Create your views here.
 def all_products(request):
-    products = Product.objects.all()
-
+    products = Product.objects.all()  
     return render(request, 'products/index.html', {"products": products})
     
+@login_required    
 def create(request):
     # check if the request method is POST
     if request.method == "POST":
@@ -32,9 +33,11 @@ def create(request):
 
     return render(request, 'products/create.html')    
 
+@login_required
 def details(request):
     return render(request, 'products/details.html') 
 
+@login_required
 def update(request, product_id):
     product = Product.objects.get(id=product_id)     
     if request.method =="POST":
@@ -59,7 +62,7 @@ def update(request, product_id):
 
     return render(request, 'products/edit.html', {"product": product}) 
         
-
+@login_required
 def payment(request, product_id):
     product = Product.objects.get(id=product_id)
     if request.method == "POST":
@@ -72,6 +75,7 @@ def payment(request, product_id):
 
     return render(request, 'products/payment.html', {"product": product})       
 
+@login_required
 def delete_product(request, product_id):
     product = Product.objects.get(id=product_id)
     product.delete()

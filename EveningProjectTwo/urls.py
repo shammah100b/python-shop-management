@@ -17,12 +17,15 @@ Including another URLconf
 from django.contrib import admin
 from django.urls import path, include
 from . import views as my_views
+from django.contrib.auth import views as auth_views
+
 urlpatterns = [
     path('admin/', admin.site.urls),
     path('', my_views.home, name='home-url'),
     path('about/', my_views.about, name='about-url'),
     path('register/', my_views.register, name='register-url'),
-    path('login/', my_views.login, name='login-url'),
+    path('login/', auth_views.LoginView.as_view(template_name='login.html'), name='login-url'),
     path('gallery/', my_views.gallery, name='gallery-url'),
-    path('products/',include('products.urls'))
+    path('products/',include('products.urls')),
+    path('logout/', auth_views.LogoutView.as_view(template_name='logout.html'), name='logout-url')
 ]
